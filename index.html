@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashish Jumare | Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-line"></div>
+            <div class="preloader-text">
+                <span data-text="Loading">Loading</span>
+            </div>
+            <div class="preloader-counter" id="preloader-counter">0%</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-text">A<span class="logo-dot">.</span></span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                <li class="nav-item"><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                <a href="#contact" class="nav-cta">Let's Talk</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-particles" id="particles"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge animate-on-scroll">
+                    <span class="badge-dot"></span>
+                    Available for opportunities
+                </div>
+                <h6 class="hero-title animate-on-scroll">
+                    <span class="hero-greeting">Hello, I'm</span>
+                    <span class="hero-name">ASHISH JUMARE</span>
+                    <span class="hero-role">
+                        <span class="typed-text" id="typed-text"></span>
+                        <span class="typed-cursor">|</span>
+                    </span>
+                </h6>
+                <p class="hero-description animate-on-scroll">
+                    Full-stack developer and Information Technology undergraduate skilled in MERN stack, Python, SQL, and data analysis.
+                    Passionate about building AI-powered solutions, real-time applications, and continuously improving technical skills.
+                </p>
+                <div class="hero-actions animate-on-scroll">
+                    <a href="#projects" class="btn btn-primary">
+                        <span>View My Work</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="assets/ashish resume.pdf" class="btn btn-outline" download>
+                        <span>Download CV</span>
+                        <i class="fas fa-download"></i>
+                    </a>
+                </div>
+                <div class="hero-social animate-on-scroll">
+                    <a href="https://github.com/ashish-jumare" target="_blank" class="social-link" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/ashish-jumare/" target="_blank" class="social-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://x.com/home" target="_blank" class="social-link" aria-label="Twitter/X">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="mailto:jumareashish73@gmail.com" class="social-link" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual animate-on-scroll">
+                <div class="hero-image-wrapper">
+                    <div class="hero-blob"></div>
+                    <div class="hero-avatar">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                    <div class="floating-badge badge-1">
+                        <i class="fab fa-python"></i>
+                        <span>Python</span>
+                    </div>
+                    <div class="floating-badge badge-2">
+                        <i class="fas fa-database"></i>
+                        <span>SQL</span>
+                    </div>
+                    <div class="floating-badge badge-3">
+                        <i class="fab fa-js"></i>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="section-particles"></div>
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Get To Know</span>
+                <h2 class="section-title">About Me</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-image animate-on-scroll">
+                    <div class="about-img-wrapper">
+                        <div class="about-img-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="about-img-border"></div>
+                        <div class="about-experience-badge">
+                            <span class="exp-number" data-count="1">0</span>
+                            <span class="exp-text">Year+<br>Experience</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <div class="about-cards animate-on-scroll">
+                        <div class="about-card">
+                            <i class="fas fa-laptop-code"></i>
+                            <h3>5+</h3>
+                            <p>Projects Completed</p>
+                        </div>
+                        <div class="about-card">
+                            <i class="fas fa-medal"></i>
+                            <h3>Gold</h3>
+                            <p>NCC Medal</p>
+                        </div>
+                        <div class="about-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>B.Tech</h3>
+                            <p>Information Technology</p>
+                        </div>
+                    </div>
+                    <div class="about-text animate-on-scroll">
+                        <p>
+                            I'm a full-stack developer and Information Technology undergraduate with expertise in MERN stack 
+                            (MongoDB, Express.js, React.js, Node.js), Python, SQL, and data analysis tools. Experienced in building 
+                            AI-powered applications, real-time video conferencing platforms, and interactive web solutions.
+                        </p>
+                        <p>
+                            Through leadership roles in NCC and Entrepreneurship Cell, I've developed strong teamwork and 
+                            communication skills. I thrive in collaborative environments and love taking on challenges that 
+                            combine cutting-edge technologies like AI/ML, WebRTC, and modern web frameworks to create 
+                            impactful solutions.
+                        </p>
+                    </div>
+                    <div class="about-info animate-on-scroll">
+                        <div class="info-item">
+                            <span class="info-label">Name:</span>
+                            <span class="info-value">Ashish Jumare</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email:</span>
+                            <span class="info-value">jumareashish73@gmail.com</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Location:</span>
+                            <span class="info-value">Raigad, Maharashtra, India</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Degree:</span>
+                            <span class="info-value">B.Tech in IT (DBATU)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills section" id="skills">
+        <div class="section-particles"></div>
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">What I Know</span>
+                <h2 class="section-title">Skills & Technologies</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-tabs animate-on-scroll">
+                <button class="skill-tab active" data-tab="frontend">Programming & Web</button>
+                <button class="skill-tab" data-tab="backend">Data & Frameworks</button>
+                <button class="skill-tab" data-tab="tools">Tools & Platforms</button>
+            </div>
+            <div class="skills-content">
+                <div class="skills-panel active" id="frontend">
+                    <div class="skills-grid animate-on-scroll">
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fab fa-python"></i></div>
+                            <h3>Python</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-database"></i></div>
+                            <h3>SQL</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fab fa-js"></i></div>
+                            <h3>JavaScript</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="82"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fab fa-react"></i></div>
+                            <h3>React.js</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fab fa-node-js"></i></div>
+                            <h3>Node.js</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="78"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-server"></i></div>
+                            <h3>Express.js</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="78"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                            <h3>HTML5</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                            <h3>CSS3</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="88"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fab fa-bootstrap"></i></div>
+                            <h3>Bootstrap</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="82"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-panel" id="backend">
+                    <div class="skills-grid animate-on-scroll">
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-leaf"></i></div>
+                            <h3>MongoDB</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-database"></i></div>
+                            <h3>MySQL</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-table"></i></div>
+                            <h3>Pandas</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-calculator"></i></div>
+                            <h3>NumPy</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="78"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-chart-bar"></i></div>
+                            <h3>Matplotlib</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="75"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-file-excel"></i></div>
+                            <h3>Excel</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="82"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-panel" id="tools">
+                    <div class="skills-grid animate-on-scroll">
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+                            <h3>Git & GitHub</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-code"></i></div>
+                            <h3>VS Code</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="90"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fab fa-docker"></i></div>
+                            <h3>Docker</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="75"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-circle-notch"></i></div>
+                            <h3>CI/CD</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="72"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-palette"></i></div>
+                            <h3>Canva</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="85"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-flask"></i></div>
+                            <h3>Google Colab</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="80"></div></div>
+                        </div>
+                        <div class="skill-card" data-tilt>
+                            <div class="skill-icon"><i class="fas fa-book"></i></div>
+                            <h3>Jupyter Notebook</h3>
+                            <div class="skill-bar"><div class="skill-progress" data-progress="78"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects section" id="projects">
+        <div class="section-particles"></div>
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">My Work</span>
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="project-filters animate-on-scroll">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="frontend">Frontend</button>
+                <button class="filter-btn" data-filter="ai">AI/ML</button>
+                <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card animate-on-scroll" data-category="web fullstack">
+                    <div class="project-image">
+                        <div class="project-img-placeholder gradient-3">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" aria-label="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#" class="project-link" aria-label="Source Code"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span>WebRTC</span>
+                            <span>Socket.io</span>
+                            <span>Node.js</span>
+                            <span>React</span>
+                            <span>Express</span>
+                            <span>MongoDB</span>
+                        </div>
+                        <h3>Video Conferencing Application</h3>
+                        <p>Developed a real-time video conferencing platform enabling users to create and join meetings. Implemented peer-to-peer video streaming using WebRTC for low-latency communication. Integrated Socket.io for real-time interaction management between participants. Added meeting controls including microphone toggle, camera control, and screen sharing.</p>
+                        <div class="timeline-date" style="margin-top: 10px; font-size: 0.9rem; color: var(--text-tertiary);">Feb 2026</div>
+                    </div>
+                </div>
+
+                <div class="project-card animate-on-scroll" data-category="web ai fullstack">
+                    <div class="project-image">
+                        <div class="project-img-placeholder gradient-4">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" aria-label="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#" class="project-link" aria-label="Source Code"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span>MERN Stack</span>
+                            <span>Gemini API</span>
+                            <span>OpenAI API</span>
+                            <span>NLP</span>
+                            <span>React</span>
+                        </div>
+                        <h3>AI Chatbot with Image Analysis</h3>
+                        <p>Built an AI-powered chatbot capable of answering user queries using Large Language Model (LLM) integration. Implemented image analysis functionality allowing users to upload images and receive AI-generated insights. Developed secure MongoDB-based user data management with JWT for request authentication and conversation flow. Designed a real-time interactive chat interface with dynamic message rendering.</p>
+                        <div class="timeline-date" style="margin-top: 10px; font-size: 0.9rem; color: var(--text-tertiary);">Dec 2025</div>
+                    </div>
+                </div>
+
+                <div class="project-card animate-on-scroll" data-category="web ai fullstack">
+                    <div class="project-image">
+                        <div class="project-img-placeholder gradient-5">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" aria-label="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#" class="project-link" aria-label="Source Code"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span>MERN</span>
+                            <span>JWT</span>
+                            <span>REST API</span>
+                            <span>NLP</span>
+                            <span>FinBert</span>
+                        </div>
+                        <h3>AI News Aggregator with Sentiment Analysis</h3>
+                        <p>Developed an AI-powered news aggregation platform that collects real-time news from multiple sources. Implemented sentiment analysis to classify articles as positive, negative, or neutral using machine learning. Designed a responsive dashboard to display categorized and trending news with sentiment insights. Optimized backend APIs to efficiently process and store large volumes of news data.</p>
+                        <div class="timeline-date" style="margin-top: 10px; font-size: 0.9rem; color: var(--text-tertiary);">2025</div>
+                    </div>
+                </div>
+
+                <div class="project-card animate-on-scroll" data-category="web">
+                    <div class="project-image">
+                        <div class="project-img-placeholder gradient-1">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" aria-label="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#" class="project-link" aria-label="Source Code"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <h3>Simon Game</h3>
+                        <p>Developed an interactive memory-based Simon Game with dynamic sequence generation. Implemented event-driven game play using JavaScript to increase difficulty progressively. Applied DOM manipulation techniques to handle user input and game state. Designed responsive UI with visual animations and sound effects for better user engagement.</p>
+                        <div class="timeline-date" style="margin-top: 10px; font-size: 0.9rem; color: var(--text-tertiary);">Aug 2024</div>
+                    </div>
+                </div>
+
+                <div class="project-card animate-on-scroll" data-category="frontend">
+                    <div class="project-image">
+                        <div class="project-img-placeholder gradient-2">
+                            <i class="fab fa-spotify"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" aria-label="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#" class="project-link" aria-label="Source Code"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>Flexbox/Grid</span>
+                        </div>
+                        <h3>Spotify Clone</h3>
+                        <p>Styled using CSS flexbox and grid for alignment, responsiveness, and modern UI design. Features hover effects, custom buttons, album covers, and reusable CSS classes with media queries for mobile compatibility.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience section" id="experience">
+        <div class="section-particles"></div>
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">My Journey</span>
+                <h2 class="section-title"> Education & Experience </h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="experience-toggle animate-on-scroll">
+                <button class="exp-tab active" data-exp="education">
+                    <i class="fas fa-graduation-cap"></i> Education
+                </button>
+                <button class="exp-tab" data-exp="work">
+                    <i class="fas fa-briefcase"></i> Roles & Achievements
+                </button>
+            </div>
+            <div class="timeline-container">
+                <div class="timeline active" id="education-timeline">
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2022 - 2026</div>
+                            <h3>B.Tech in Information Technology</h3>
+                            <h4>Dr. Babasaheb Ambedkar Technological University, Lonere, Raigad</h4>
+                            <p>CGPA: 6.7. Active in NCC and Entrepreneurship Cell. Gained hands-on experience with Python, SQL, data analysis, and web development technologies including MERN stack.</p>
+                            <div class="timeline-tags">
+                                <span>Python</span>
+                                <span>SQL</span>
+                                <span>Data Analysis</span>
+                                <span>Web Dev</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2020 - 2022</div>
+                            <h3>Higher Secondary (XII) - Science</h3>
+                            <h4>Junior College, Mangaon, Raigad</h4>
+                            <p>12th Science: 77.17% | 10th Percentage: 84.20%. Developed strong analytical and problem-solving skills through science and mathematics.</p>
+                            <div class="timeline-tags">
+                                <span>Science</span>
+                                <span>Mathematics</span>
+                                <span>77.17%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline" id="work-timeline">
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2023 - 2025</div>
+                            <h3>Senior Under Officer</h3>
+                            <h4>DBATU NCC Unit</h4>
+                            <p>Organized and supervised parades, drills, and camps, maintaining coordination between officers and cadets. Assisted in planning social service & community development activities. Maintained administrative responsibilities like attendance, duty allocation, and report preparation.</p>
+                            <div class="timeline-tags">
+                                <span>Leadership</span>
+                                <span>Management</span>
+                                <span>Coordination</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2024 - 2025</div>
+                            <h3>PR Team Member</h3>
+                            <h4>Entrepreneurship Development Cell</h4>
+                            <p>Coordinated with the team to increase student participation in E-Cell activities.</p>
+                            <div class="timeline-tags">
+                                <span>Communication</span>
+                                <span>Event Planning</span>
+                                <span>PR</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">Achievement</div>
+                            <h3>Gold Medal - CATC Camp</h3>
+                            <h4>NCC - Best Cadet</h4>
+                            <p>Awarded Gold Medal as CATC camp achiever and best cadet. Represented Maharashtra Directorate in IMA camp.</p>
+                            <div class="timeline-tags">
+                                <span>NCC</span>
+                                <span>Gold Medal</span>
+                                <span>IMA Camp</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="certifications section" id="certifications">
+        <div class="section-particles"></div>
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Professional Growth</span>
+                <h2 class="section-title">Certifications</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid animate-on-scroll">
+                <div class="skill-card cert-card" data-tilt>
+                    <div class="skill-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"><i class="fas fa-robot"></i></div>
+                    <h3>AI Agent Intensive Course</h3>
+                    <p style="color: var(--text-tertiary); margin-top: 8px;">Google</p>
+                    <div class="timeline-tags" style="margin-top: 12px;">
+                        <span>AI</span>
+                        <span>Machine Learning</span>
+                    </div>
+                </div>
+                <div class="skill-card cert-card" data-tilt>
+                    <div class="skill-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"><i class="fas fa-code"></i></div>
+                    <h3>C++</h3>
+                    <p style="color: var(--text-tertiary); margin-top: 8px;">Internshala</p>
+                    <div class="timeline-tags" style="margin-top: 12px;">
+                        <span>Programming</span>
+                        <span>C++</span>
+                    </div>
+                </div>
+                <div class="skill-card cert-card" data-tilt>
+                    <div class="skill-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"><i class="fab fa-docker"></i></div>
+                    <h3>Fundamentals of Docker and Kubernetes</h3>
+                    <p style="color: var(--text-tertiary); margin-top: 8px;">Scaler Masterclass</p>
+                    <div class="timeline-tags" style="margin-top: 12px;">
+                        <span>Docker</span>
+                        <span>Kubernetes</span>
+                    </div>
+                </div>
+                <div class="skill-card cert-card" data-tilt>
+                    <div class="skill-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"><i class="fas fa-cogs"></i></div>
+                    <h3>ML Ops Fundamentals</h3>
+                    <p style="color: var(--text-tertiary); margin-top: 8px;">Scaler Masterclass</p>
+                    <div class="timeline-tags" style="margin-top: 12px;">
+                        <span>MLOps</span>
+                        <span>DevOps</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements & Hobbies Section -->
+    <section class="testimonials section" id="testimonials">
+        <div class="section-particles"></div>
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Beyond Tech</span>
+                <h2 class="section-title">Achievements & Hobbies</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="testimonial-slider animate-on-scroll">
+                <div class="testimonial-track" id="testimonial-track">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote"><i class="fas fa-medal"></i></div>
+                        <p>"Awarded Gold Medal as CATC camp achiever and best cadet. Proud to have represented Maharashtra Directorate in the prestigious IMA camp."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar"><i class="fas fa-award"></i></div>
+                            <div class="author-info">
+                                <h4>NCC Achievement</h4>
+                                <span>Gold Medal - Best Cadet</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote"><i class="fas fa-users"></i></div>
+                        <p>"Led and coordinated NCC activities as Senior Under Officer at DBATU, organizing parades, drills, camps, and community service events like blood donation camps and plantation drives."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar"><i class="fas fa-chevron-up"></i></div>
+                            <div class="author-info">
+                                <h4>Leadership</h4>
+                                <span>Senior Under Officer, NCC</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote"><i class="fas fa-heart"></i></div>
+                        <p>"When I'm not coding, you'll find me reading non-fiction books, swimming, cooking, or coin collecting. I believe diverse interests fuel creativity and problem-solving skills."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar"><i class="fas fa-book-reader"></i></div>
+                            <div class="author-info">
+                                <h4>Hobbies</h4>
+                                <span>Reading, Swimming, Cooking, Coin Collecting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-nav">
+                    <button class="test-nav-btn" id="test-prev"><i class="fas fa-chevron-left"></i></button>
+                    <div class="test-dots" id="test-dots"></div>
+                    <button class="test-nav-btn" id="test-next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+        <div class="section-particles"></div>
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Contact Me</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll">
+                    <h3>Let's work together</h3>
+                    <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:jumareashish73@gmail.com">jumareashish73@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h4>Location</h4>
+                                <span>Raigad, Maharashtra, India</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <h4>Phone</h4>
+                                <a href="tel:+917499418984">+91 7499418984</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-social">
+                        <a href="https://github.com/ashish-jumare" target="_blank" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/ashish-jumare/" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/home" target="_blank" class="social-link" aria-label="Twitter/X"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:jumareashish73@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper animate-on-scroll">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <input type="text" id="name" name="name" required>
+                                <label for="name">Your Name</label>
+                                <span class="input-border"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <input type="email" id="email" name="email" required>
+                                <label for="email">Your Email</label>
+                                <span class="input-border"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <input type="text" id="subject" name="subject" required>
+                                <label for="subject">Subject</label>
+                                <span class="input-border"></span>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <div class="input-wrapper">
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                                <label for="message">Your Message</label>
+                                <span class="input-border"></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                            <div class="btn-loader"></div>
+                        </button>
+                        <div class="form-status" id="form-status"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">A<span class="logo-dot">.</span></span>
+                    <p>Building efficient solutions with passion and precision.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#about">About</a>
+                    <br>
+                    <a href="#skills">Skills</a>
+                    <br>
+                    <a href="#projects">Projects</a>
+                    <br>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Me</h4>
+                    <div class="social-links">
+                        <a href="https://github.com/ashish-jumare" target="_blank" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/ashish-jumare/" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/home" target="_blank" class="social-link" aria-label="Twitter/X"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:jumareashish73@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ashish Jumare. All rights reserved.</p>
+                <p>Designed & Built with <i class="fas fa-heart"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+
+    <script src="js/particles.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
