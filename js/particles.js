@@ -1,8 +1,8 @@
 /**
- * Particle System for Hero Background
+ * Lightweight hero particle system
  */
 class ParticleSystem {
-    constructor(container, maxCount = 80) {
+    constructor(container, maxCount = 28) {
         this.container = container;
         this.maxCount = maxCount;
         this.particles = [];
@@ -35,70 +35,50 @@ class ParticleSystem {
     }
 
     init() {
-        const count = Math.min(this.maxCount, Math.floor(this.width / 15));
+        const count = Math.min(this.maxCount, Math.max(10, Math.floor(this.width / 24)));
         for (let i = 0; i < count; i++) {
             this.particles.push({
                 x: Math.random() * this.width,
                 y: Math.random() * this.height,
-                vx: (Math.random() - 0.5) * 0.5,
-                vy: (Math.random() - 0.5) * 0.5,
-                radius: Math.random() * 2 + 1,
-                opacity: Math.random() * 0.5 + 0.1,
+                vx: (Math.random() - 0.5) * 0.25,
+                vy: (Math.random() - 0.5) * 0.25,
+                radius: Math.random() * 1.4 + 0.8,
+                opacity: Math.random() * 0.35 + 0.08,
                 color: this.getRandomColor(),
             });
         }
     }
 
     getRandomColor() {
-        const colors = ['108, 99, 255', '255, 101, 132', '0, 217, 255'];
+        const colors = ['45, 212, 191', '148, 163, 184'];
         return colors[Math.floor(Math.random() * colors.length)];
     }
 
     animate() {
         this.ctx.clearRect(0, 0, this.width, this.height);
-        this.particles.forEach((p, i) => {
-            // Update position
+        this.particles.forEach((p) => {
             p.x += p.vx;
             p.y += p.vy;
 
-            // Mouse interaction
             const dx = this.mouseX - p.x;
             const dy = this.mouseY - p.y;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 150) {
-                const force = (150 - dist) / 150;
-                p.vx -= (dx / dist) * force * 0.02;
-                p.vy -= (dy / dist) * force * 0.02;
+            if (dist < 140) {
+                const force = (140 - dist) / 140;
+                p.vx -= (dx / dist) * force * 0.006;
+                p.vy -= (dy / dist) * force * 0.006;
             }
 
-            // Boundary check
             if (p.x < 0 || p.x > this.width) p.vx *= -1;
             if (p.y < 0 || p.y > this.height) p.vy *= -1;
 
-            // Damping
             p.vx *= 0.999;
             p.vy *= 0.999;
 
-            // Draw particle
             this.ctx.beginPath();
             this.ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
             this.ctx.fillStyle = `rgba(${p.color}, ${p.opacity})`;
             this.ctx.fill();
-
-            // Draw connections
-            this.particles.slice(i + 1).forEach((p2) => {
-                const dx2 = p.x - p2.x;
-                const dy2 = p.y - p2.y;
-                const dist2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
-                if (dist2 < 120) {
-                    this.ctx.beginPath();
-                    this.ctx.moveTo(p.x, p.y);
-                    this.ctx.lineTo(p2.x, p2.y);
-                    this.ctx.strokeStyle = `rgba(${p.color}, ${(120 - dist2) / 120 * 0.15})`;
-                    this.ctx.lineWidth = 0.5;
-                    this.ctx.stroke();
-                }
-            });
         });
         requestAnimationFrame(() => this.animate());
     }
@@ -106,14 +86,8 @@ class ParticleSystem {
 
 // Initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
-    // Hero section - full particle count
     const particlesContainer = document.getElementById('particles');
     if (particlesContainer) {
-        new ParticleSystem(particlesContainer);
+        new ParticleSystem(particlesContainer, window.innerWidth <= 480 ? 16 : 24);
     }
-
-    // All other sections - lighter particle count
-    document.querySelectorAll('.section-particles').forEach(container => {
-        new ParticleSystem(container, 35);
-    });
 });

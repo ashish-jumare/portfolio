@@ -83,7 +83,6 @@ class ParallaxEffect {
         this.elements = document.querySelectorAll('.parallax-element');
         this.heroBlob = document.querySelector('.hero-blob');
         window.addEventListener('scroll', () => this.onScroll());
-        window.addEventListener('mousemove', (e) => this.onMouseMove(e));
     }
 
     onScroll() {
@@ -91,21 +90,6 @@ class ParallaxEffect {
         if (this.heroBlob) {
             this.heroBlob.style.transform = `translate(-50%, -50%) rotate(${scrollY * 0.02}deg)`;
         }
-    }
-
-    onMouseMove(e) {
-        const { clientX, clientY } = e;
-        const centerX = window.innerWidth / 2;
-        const centerY = window.innerHeight / 2;
-        const moveX = (clientX - centerX) / centerX;
-        const moveY = (clientY - centerY) / centerY;
-
-        // Move floating badges
-        const badges = document.querySelectorAll('.floating-badge');
-        badges.forEach((badge, i) => {
-            const speed = (i + 1) * 8;
-            badge.style.transform = `translate(${moveX * speed}px, ${moveY * speed}px)`;
-        });
     }
 }
 
@@ -131,9 +115,9 @@ class TiltEffect {
         const y = e.clientY - rect.top;
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
-        const rotateX = (y - centerY) / centerY * -5;
-        const rotateY = (x - centerX) / centerX * 5;
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+        const rotateX = (y - centerY) / centerY * -2.5;
+        const rotateY = (x - centerX) / centerX * 2.5;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(4px)`;
     }
 
     onMouseLeave(e, card) {

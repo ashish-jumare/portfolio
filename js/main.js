@@ -22,43 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 40);
 
     // ============================================
-    // Custom Cursor
-    // ============================================
-    const cursor = document.getElementById('cursor');
-    const cursorFollower = document.getElementById('cursor-follower');
-    let cursorX = 0, cursorY = 0;
-    let followerX = 0, followerY = 0;
-
-    document.addEventListener('mousemove', (e) => {
-        cursorX = e.clientX;
-        cursorY = e.clientY;
-        cursor.style.left = cursorX + 'px';
-        cursor.style.top = cursorY + 'px';
-    });
-
-    function updateFollower() {
-        followerX += (cursorX - followerX) * 0.12;
-        followerY += (cursorY - followerY) * 0.12;
-        cursorFollower.style.left = followerX + 'px';
-        cursorFollower.style.top = followerY + 'px';
-        requestAnimationFrame(updateFollower);
-    }
-    updateFollower();
-
-    // Cursor hover effects
-    const hoverTargets = document.querySelectorAll('a, button, .skill-card, .project-card, input, textarea');
-    hoverTargets.forEach(el => {
-        el.addEventListener('mouseenter', () => {
-            cursor.classList.add('active');
-            cursorFollower.classList.add('active');
-        });
-        el.addEventListener('mouseleave', () => {
-            cursor.classList.remove('active');
-            cursorFollower.classList.remove('active');
-        });
-    });
-
-    // ============================================
     // Theme Toggle
     // ============================================
     const themeToggle = document.getElementById('theme-toggle');
@@ -90,16 +53,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Mobile menu
-    hamburger.addEventListener('click', () => {
+    const toggleMobileMenu = () => {
         hamburger.classList.toggle('active');
         navMenu.classList.toggle('active');
-    });
+        document.body.classList.toggle('menu-open');
+    };
+
+    hamburger.addEventListener('click', toggleMobileMenu);
 
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
             hamburger.classList.remove('active');
             navMenu.classList.remove('active');
+            document.body.classList.remove('menu-open');
         });
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+            document.body.classList.remove('menu-open');
+        }
     });
 
     // Active nav link on scroll
